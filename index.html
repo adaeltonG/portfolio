@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaelton M.Goulart | Full Stack Developer & DevOps</title>
+    <meta name="description" content="Portfolio of Márcio Renan - Senior Full Stack Developer specialized in PHP/Laravel, React/Next.js, MySQL and DevOps">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary-color: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-blue: #06b6d4;
+            --accent-cyan: #22d3ee;
+            --text-primary: #ffffff;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #0f0e17;
+            --bg-accent: #1a1825;
+            --bg-card: #1e1b2e;
+            --bg-card-hover: #25203a;
+            --border-color: #2a2438;
+            --code-bg: #0d1117;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+            --glow-purple: 0 0 20px rgba(139, 92, 246, 0.3);
+            --glow-blue: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-secondary);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .code-font {
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Background Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            position: relative;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid var(--accent-purple);
+            border-radius: 50px;
+            color: var(--accent-purple);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 30px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent-purple) 0%, var(--primary-color) 50%, var(--secondary-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            animation: fadeInDown 0.8s ease-out 0.2s both;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-weight: 400;
+            animation: fadeInDown 0.8s ease-out 0.4s both;
+        }
+
+        .hero .role {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .hero .role .code-font {
+            color: var(--accent-cyan);
+            background: rgba(34, 211, 238, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+            animation: fadeInUp 0.8s ease-out 0.8s both;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-purple), var(--primary-color), var(--secondary-color));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-purple);
+            box-shadow: var(--glow-purple);
+            background: var(--bg-card-hover);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-purple), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* Contact Quick */
+        .contact-quick {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            animation: fadeInUp 0.8s ease-out 1s both;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 12px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent-purple);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+            box-shadow: var(--glow-purple);
+        }
+
+        .whatsapp-icon {
+            width: 1.35rem;
+            height: 1.35rem;
+            flex-shrink: 0;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .whatsapp-icon path {
+            fill: #25D366;
+        }
+
+        footer .whatsapp-icon path {
+            fill: var(--text-secondary);
+        }
+
+        footer a:hover .whatsapp-icon path {
+            fill: var(--accent-purple);
+        }
+
+        .location-icon {
+            width: 1.15em;
+            height: 1.15em;
+            vertical-align: -0.2em;
+            margin-right: 4px;
+            display: inline-block;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(30, 27, 46, 0.8);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        nav.scrolled {
+            background: rgba(30, 27, 46, 0.95);
+            box-shadow: var(--shadow-md);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: center;
+            padding: 15px 20px;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 5px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            background: linear-gradient(135deg, var(--accent-purple), var(--primary-color));
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        section:nth-child(even) {
+            background: var(--bg-primary);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid var(--accent-purple);
+            border-radius: 50px;
+            color: var(--accent-purple);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent-purple), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Tech Stack */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .tech-card {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent-purple), var(--secondary-color));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tech-card:hover {
+            transform: translateX(5px);
+            border-color: var(--accent-purple);
+            box-shadow: var(--glow-purple);
+            background: var(--bg-card-hover);
+        }
+
+        .tech-card:hover::before {
+            opacity: 1;
+        }
+
+        .tech-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tech-card .tech-icon {
+            font-size: 1.5rem;
+        }
+
+        .tech-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .tech-card li {
+            padding: 6px 0;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 20px;
+            font-size: 0.95rem;
+        }
+
+        .tech-card li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent-purple);
+            font-weight: bold;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-purple), var(--primary-color), var(--secondary-color));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl), var(--glow-purple);
+            border-color: var(--accent-purple);
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(99, 102, 241, 0.2) 50%, rgba(59, 130, 246, 0.2) 100%);
+            padding: 25px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .project-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .project-meta .meta-icon {
+            width: 1.1em;
+            height: 1.1em;
+            vertical-align: -0.22em;
+            margin-right: 6px;
+            display: inline-block;
+            fill: var(--accent-purple);
+            flex-shrink: 0;
+        }
+
+        .project-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid var(--accent-purple);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--accent-purple);
+            margin-top: 10px;
+        }
+
+        .project-body {
+            padding: 25px;
+            flex-grow: 1;
+        }
+
+        .project-body p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .project-features {
+            margin: 20px 0;
+        }
+
+        .project-features h4 {
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .project-features ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .project-features li {
+            padding: 6px 0;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 20px;
+            font-size: 0.9rem;
+        }
+
+        .project-features li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-purple);
+            font-weight: bold;
+        }
+
+        .project-screenshots {
+            margin: 25px 0;
+            padding-top: 25px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .project-screenshots h4 {
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .screenshot-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: var(--bg-accent);
+            aspect-ratio: 16 / 9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .screenshot-item.clickable {
+            cursor: pointer;
+        }
+
+        .screenshot-item:not(.clickable)::after {
+            display: none;
+        }
+
+        .screenshot-item:hover {
+            transform: scale(1.02);
+            border-color: var(--accent-purple);
+            box-shadow: var(--glow-purple);
+        }
+
+        .screenshot-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .screenshot-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .screenshot-item::after {
+            content: '🔍';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 2rem;
+            opacity: 0;
+            transition: all 0.3s;
+            pointer-events: none;
+            background: rgba(0, 0, 0, 0.7);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .screenshot-item:hover::after {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        .screenshot-placeholder {
+            color: var(--text-muted);
+            text-align: center;
+            padding: 30px 15px;
+            font-size: 0.85rem;
+        }
+
+        .screenshot-placeholder::before {
+            content: '📸';
+            display: block;
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .screenshot-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 10000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            cursor: pointer;
+        }
+
+        .lightbox.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            margin: auto;
+            animation: lightboxZoom 0.3s ease;
+            cursor: default;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(139, 92, 246, 0.3);
+            border: 2px solid var(--accent-purple);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            color: var(--text-primary);
+            font-size: 2.5rem;
+            font-weight: 300;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid var(--accent-purple);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(139, 92, 246, 0.4);
+            transform: rotate(90deg);
+            box-shadow: var(--glow-purple);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid var(--accent-purple);
+            color: var(--text-primary);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            z-index: 10001;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(139, 92, 246, 0.4);
+            box-shadow: var(--glow-purple);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .lightbox-prev {
+            left: -70px;
+        }
+
+        .lightbox-next {
+            right: -70px;
+        }
+
+        @keyframes lightboxZoom {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .lightbox-content {
+                max-width: 95%;
+            }
+
+            .lightbox-close {
+                top: -40px;
+                right: 10px;
+                width: 40px;
+                height: 40px;
+                font-size: 2rem;
+            }
+
+            .lightbox-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .lightbox-prev {
+                left: 10px;
+            }
+
+            .lightbox-next {
+                right: 10px;
+            }
+        }
+
+        .project-footer {
+            padding: 20px 25px;
+            background: var(--bg-accent);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .project-footer strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .project-footer p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .project-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: var(--accent-purple);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .project-link:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        /* Code Block Style */
+        .code-block {
+            background: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .code-block::before {
+            content: '>_';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: var(--accent-purple);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+
+        .code-block code {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(180deg, var(--bg-primary), var(--bg-secondary));
+            color: var(--text-primary);
+            padding: 60px 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-purple), var(--primary-color), var(--secondary-color), transparent);
+        }
+
+        footer p {
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+        }
+
+        footer strong {
+            color: var(--text-primary);
+            background: linear-gradient(135deg, var(--accent-purple), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        footer a:hover {
+            background: linear-gradient(135deg, var(--accent-purple), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .projects-grid,
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .screenshots-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            nav .container {
+                flex-wrap: wrap;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="container">
+            <a href="#home">Home</a>
+            <a href="#sobre">About</a>
+            <a href="#tech">Stack</a>
+            <a href="#projetos">Projects</a>
+            <a href="#contato">Contact</a>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🚀 Full Stack Developer</div>
+            <h1>Adaelton M. Goulart</h1>
+            <p class="subtitle">Developer • DevOps • Architecture</p>
+            <p class="role">
+                Specialist in <span class="code-font">{ PHP/Laravel }</span> • 
+                <span class="code-font">{ React/Typescript/Next.js }</span> • 
+                <span class="code-font">{ MySQL/PostgreSQL }</span> <br>
+                <span class="code-font">{ Prisma ORM }</span> • 
+                <span class="code-font">{ Solidity/Ethereum }</span>
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">9+</div>
+                    <div class="stat-label">Systems in Production</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Delivered on Time</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Support</div>
+                </div>
+            </div>
+
+            <div class="contact-quick">
+                <a href="mailto:eumarciorenan@gmail.com" class="contact-item">
+                    <span>✉️</span>
+                    <span>adaeltonmgoulart@gmail.com</span>
+                </a>
+                <a href="https://wa.me/447783711266" class="contact-item" target="_blank" rel="noopener noreferrer">
+                    <svg class="whatsapp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    <span>07783711266</span>
+                </a>
+                <a href="#contato" class="contact-item">
+                    <svg class="location-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    <span>London - UK</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">About Me</div>
+                <h2 class="section-title">Full Stack + DevOps</h2>
+                <p class="section-subtitle">
+                    I build robust web systems and digital products with a focus on reliability, 
+                    security, performance and UX. I work end-to-end from requirements gathering to support.
+                </p>
+            </div>
+
+            <div class="code-block">
+                <code>
+<span style="color: #8b5cf6;">const</span> <span style="color: #22d3ee;">developer</span> = {<br>
+&nbsp;&nbsp;<span style="color: #8b5cf6;">name</span>: <span style="color: #06b6d4;">'Adaelton M. Goulart'</span>,<br>
+&nbsp;&nbsp;<span style="color: #8b5cf6;">role</span>: <span style="color: #06b6d4;">'Full Stack Developer'</span>,<br>
+&nbsp;&nbsp;<span style="color: #8b5cf6;">specialization</span>: [<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #06b6d4;">'Backend Development'</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #06b6d4;">'Frontend Development'</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #06b6d4;">'DevOps & Infrastructure'</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #06b6d4;">'Database Architecture'</span><br>
+&nbsp;&nbsp;],<br>
+
+};
+                </code>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Technologies</div>
+                <h2 class="section-title">Tech Stack</h2>
+                <p class="section-subtitle">Technologies I master and use daily</p>
+            </div>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h3><span class="tech-icon">⚙️</span> Back-end</h3>
+                    <ul>
+                        <li>PHP & Laravel</li>
+                        <li>RESTful APIs</li>
+                        <li>Authentication/Authorization</li>
+                        <li>Complex Business Rules</li>
+                        <li>Domain-Driven Structure</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <h3><span class="tech-icon">🎨</span> Front-end</h3>
+                    <ul>
+                        <li>React & Next.js</li>
+                        <li>Administrative Interfaces</li>
+                        <li>Reusable Components</li>
+                        <li>High Information Density</li>
+                        <li>Productivity-Focused UX</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <h3><span class="tech-icon">💾</span> Database</h3>
+                    <ul>
+                        <li>MySQL</li>
+                        <li>Relational Modeling</li>
+                        <li>Query Optimization</li>
+                        <li>Data Integrity</li>
+                        <li>Reporting Queries</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <h3><span class="tech-icon">🚀</span> DevOps/Infra</h3>
+                    <ul>
+                        <li>Deploy & Releases</li>
+                        <li>Environments (Prod/Staging)</li>
+                        <li>Server Configuration</li>
+                        <li>Domain & SSL</li>
+                        <li>Backups & Support</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <h3><span class="tech-icon">🔧</span> Engineering</h3>
+                    <ul>
+                        <li>Software Architecture</li>
+                        <li>Domain Modeling</li>
+                        <li>Safe Refactoring</li>
+                        <li>Testing (PHPUnit)</li>
+                        <li>Continuous Evolution</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <h3><span class="tech-icon">✅</span> Quality</h3>
+                    <ul>
+                        <li>Clean Code</li>
+                        <li>Best Practices</li>
+                        <li>Regression Prevention</li>
+                        <li>Documentation</li>
+                        <li>Maintainability</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projetos">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Portfolio</div>
+                <h2 class="section-title">Live Projects</h2>
+                <p class="section-subtitle">Robust systems used daily by clinics and companies</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Occupancy Tracker -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Occupancy Tracker</h3>
+                        <div class="project-meta">
+                            <span><svg class="meta-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>Space & Analytics</span>
+                        </div>
+                        <span class="project-badge">In Production</span>
+                    </div>
+                    <div class="project-body">
+                        <p>
+                            <strong>Real-time occupancy and space analytics</strong> — floor plans, heatmaps, historical data and reporting for workspace utilisation.
+                        </p>
+                        <div class="project-features">
+                            <h4>Features:</h4>
+                            <ul>
+                                <li>Interactive floor plans</li>
+                                <li>Live occupancy views & heatmaps</li>
+                                <li>Historical data & trends</li>
+                                <li>Reports and data export</li>
+                            </ul>
+                        </div>
+                        <div class="project-screenshots">
+                            <h4>Screenshots</h4>
+                            <div class="screenshots-grid">
+                                <div class="screenshot-item">
+                                    <img src="images/Screenshot%202026-02-13%20at%2008.01.50.png" alt="Occupancy Tracker - Building occupancy dashboard">
+                                </div>
+                                <div class="screenshot-item">
+                                    <img src="images/image1.png" alt="Occupancy Tracker - Department capacity vs occupancy">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <strong>My Role:</strong>
+                        <p>Full Stack (React/TypeScript, Laravel)</p>
+                    </div>
+                </div>
+
+                <!-- KPI Reporting -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>KPI Reporting</h3>
+                        <div class="project-meta">
+                            <span><svg class="meta-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z"/><path d="M3 21h18v-1H3v1zM3 3v1h18V3H3z" opacity=".4"/></svg>Scorecards & Dashboards</span>
+                        </div>
+                        <span class="project-badge">In Production</span>
+                    </div>
+                    <div class="project-body">
+                        <p>
+                            <strong>KPI scorecards and reporting platform</strong> — client scoring, monthly views, trend charts and role-based dashboards.
+                        </p>
+                        <div class="project-features">
+                            <h4>Features:</h4>
+                            <ul>
+                                <li>KPI scorecards & categories</li>
+                                <li>Client scoring & entry</li>
+                                <li>Monthly views & trend charts</li>
+                                <li>Role-based access & permissions</li>
+                            </ul>
+                        </div>
+                        <div class="project-screenshots">
+                            <h4>Screenshots</h4>
+                            <div class="screenshots-grid">
+                                <div class="screenshot-item">
+                                    <img src="images/Screenshot%202026-02-13%20at%2008.04.12.png" alt="KPI Reporting - Dashboard performance overview">
+                                </div>
+                                <div class="screenshot-item">
+                                    <img src="images/Screenshot%202026-02-13%20at%2008.05.12.png" alt="KPI Reporting - KPI Scorecard">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <strong>My Role:</strong>
+                        <p>Full Stack (React/TypeScript, Laravel)</p>
+                    </div>
+                </div>
+
+                <!-- Marketing Campaign Manager -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Marketing Campaign Manager</h3>
+                        <div class="project-meta">
+                            <span><svg class="meta-icon" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M13 2.5a1.5 1.5 0 0 1 3 0v11a1.5 1.5 0 0 1-3 0v-.214c-2.162-1.241-4.49-1.843-6.912-2.083l.405 2.712A1 1 0 0 1 5.51 15.1h-.548a1 1 0 0 1-.916-.599l-1.85-3.49-.202-.003A2.014 2.014 0 0 1 0 9V7a2.02 2.02 0 0 1 1.992-2.013a75 75 0 0 0 2.483-.075c3.043-.154 6.148-.849 8.525-2.199zm1 0v11a.5.5 0 0 0 1 0v-11a.5.5 0 0 0-1 0m-1 1.35c-2.344 1.205-5.209 1.842-8 2.033v4.233q.27.015.537.036c2.568.189 5.093.744 7.463 1.993zm-9 6.215v-4.13a95 95 0 0 1-1.992.052A1.02 1.02 0 0 0 1 7v2c0 .55.448 1.002 1.006 1.009A61 61 0 0 1 4 10.065m-.657.975 1.609 3.037.01.024h.548l-.002-.014-.443-2.966a68 68 0 0 0-1.722-.082z"/></svg>Events & Campaigns</span>
+                        </div>
+                        <span class="project-badge">In Production</span>
+                    </div>
+                    <div class="project-body">
+                        <p>
+                            <strong>Campaign and event management</strong> — create events, manage campaigns, dashboards and event details in one place.
+                        </p>
+                        <div class="project-features">
+                            <h4>Features:</h4>
+                            <ul>
+                                <li>Event creation & listing</li>
+                                <li>Campaign management</li>
+                                <li>Event detail views</li>
+                                <li>Dashboard & reporting</li>
+                            </ul>
+                        </div>
+                        <div class="project-screenshots">
+                            <h4>Screenshots</h4>
+                            <div class="screenshots-grid">
+                                <div class="screenshot-item">
+                                    <img src="images/Screenshot%202026-02-13%20at%2008.06.19.png" alt="Marketing Campaign Manager - Events dashboard">
+                                </div>
+                                <div class="screenshot-item">
+                                    <img src="images/Screenshot%202026-02-13%20at%2008.06.33.png" alt="Marketing Campaign Manager - Campaign detail view">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <strong>My Role:</strong>
+                        <p>Full Stack (React/TypeScript, Laravel)</p>
+                    </div>
+                </div>
+
+                <!-- Project 1: SOMAR -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>SOMAR</h3>
+                        <div class="project-meta">
+                            <span><svg class="location-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> Recife/PE</span>
+                            <span>🏥 Autism Clinic</span>
+                        </div>
+                        <span class="project-badge">In Production</span>
+                    </div>
+                    <div class="project-body">
+                        <p>
+                            <strong>Complete clinical/operational system</strong> for an autism clinic, with full patient follow-up, 
+                            per-professional care infrastructure and advanced administrative/financial layer.
+                        </p>
+                        <div class="project-features">
+                            <h4>Features:</h4>
+                            <ul>
+                                <li>Patient and guardian registration</li>
+                                <li>Follow-up: evolution, sessions, notes</li>
+                                <li>Schedule by professional/room/unit</li>
+                                <li>Finance: billing, payouts, reports</li>
+                                <li>Management reports and indicators</li>
+                            </ul>
+                        </div>
+                        <div class="project-screenshots">
+                            <h4>Screenshots</h4>
+                            <div class="screenshots-grid">
+                                <div class="screenshot-item" data-lightbox="somar" data-src="images/somar-1.png">
+                                    <img src="images/somar-1.png" alt="SOMAR - Screenshot 1">
+                                </div>
+                                <div class="screenshot-item" data-lightbox="somar" data-src="images/somar-2.png">
+                                     <img src="images/somar-2.png" alt="SOMAR - Screenshot 2">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <strong>My Role:</strong>
+                        <p>Full Stack + DevOps/Infra (deploy, support, domain/SSL, backups)</p>
+                    </div>
+                </div>
+
+                <!-- Project 2: AMA -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>AMA</h3>
+                        <div class="project-meta">
+                            <span><svg class="location-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> Recife/PE</span>
+                            <span>🏥 Autism Clinic</span>
+                        </div>
+                        <span class="project-badge">In Production</span>
+                    </div>
+                    <div class="project-body">
+                        <p>
+                            <strong>Clinical/operational system</strong> for autism clinic operations, focused on professional care 
+                            and patient follow-up.
+                        </p>
+                        <div class="project-features">
+                            <h4>Features:</h4>
+                            <ul>
+                                <li>Patient/guardian registration</li>
+                                <li>Schedule by professional</li>
+                                <li>Patient record/evolution</li>
+                                <li>Administrative reports</li>
+                                <li>Patient care</li>
+                                <li>PETI education program</li>
+                                <li>Learning criteria</li>
+                            </ul>
+                        </div>
+                        <div class="project-screenshots">
+                            <h4>Screenshots</h4>
+                            <div class="screenshots-grid">
+                                <div class="screenshot-item">
+                                     <img src="images/ama-1.png" alt="AMA - Screenshot 1">
+                                </div>
+                                <div class="screenshot-item">
+                                    <img src="images/ama-2.png" alt="AMA - Screenshot 2">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <strong>My Role:</strong>
+                        <p>Full Stack + DevOps/Infra (deployment, support, maintenance)</p>
+                    </div>
+                </div>
+
+                <!-- Project 3: RRB Alinhamento -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>RRB Alinhamento</h3>
+                        <div class="project-meta">
+                            <span>🔧 Truck Workshop</span>
+                        </div>
+                        <span class="project-badge">In Production</span>
+                    </div>
+                    <div class="project-body">
+                        <p>
+                            <strong>Complete workshop system</strong>, centralizing operations, service and administrative routines.
+                        </p>
+                        <div class="project-features">
+                            <h4>Features:</h4>
+                            <ul>
+                                <li>Client and vehicle registration</li>
+                                <li>Complete Service Order (SO)</li>
+                                <li>Schedule/service queue</li>
+                                <li>Finance: payables/receivables</li>
+                                <li>Invoice and tax document generation</li>
+                                <li>Credit blacklisting</li>
+                                <li>Reports and closing</li>
+                            </ul>
+                        </div>
+                        <div class="project-screenshots">
+                            <h4>Screenshots</h4>
+                            <div class="screenshots-grid">
+                                <div class="screenshot-item">
+                                      <img src="images/rrb-1.png" alt="RRB - Screenshot 1">
+                                </div>
+                                <div class="screenshot-item">
+                                      <img src="images/rrb-2.png" alt="RRB - Screenshot 2">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <strong>My Role:</strong>
+                        <p>Full Stack + DevOps/Infra (deploy, domain/SSL, backups)</p>
+                        <a href="https://rrbalinhamento.com.br" target="_blank" class="project-link">View project →</a>
+                    </div>
+                </div>
+
+                <!-- Project 4: Clínica Infantil -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Clínica Infantil Araçatuba</h3>
+                        <div class="project-meta">
+                            <span>🏥 Management</span>
+                        </div>
+                        <span class="project-badge">In Production</span>
+                    </div>
+                    <div class="project-body">
+                        <p>
+                            <strong>Internal system</strong> for patient organization and care records.
+                        </p>
+                        <div class="project-features">
+                            <h4>Features:</h4>
+                            <ul>
+                                <li>Patient registration</li>
+                                <li>Care history</li>
+                                <li>Administrative organization</li>
+                                <li>User management</li>
+                                <li>Schedule</li>
+                                <li>Laboratory</li>
+                                <li>Insurance plans</li>
+                            </ul>
+                        </div>
+                        <div class="project-screenshots">
+                            <h4>Screenshots</h4>
+                            <div class="screenshots-grid">
+                                <div class="screenshot-item">
+                                   <img src="images/clinica-1.png" alt="Clinica - Screenshot 1">
+                                </div>
+                                <div class="screenshot-item">
+                                    <img src="images/clinica-2.png" alt="Clinica - Screenshot 2">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <strong>My Role:</strong>
+                        <p>Full Stack + DevOps/Infra (deploy, domain/SSL)</p>
+                        <a href="https://clinicainfantilaracatuba.com.br" target="_blank" class="project-link">View project →</a>
+                    </div>
+                </div>
+
+                <!-- Project 5: Med Copilot -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Med Copilot</h3>
+                        <div class="project-meta">
+                            <span>🤖 SaaS + IA</span>
+                        </div>
+                        <span class="project-badge">In Development</span>
+                    </div>
+                    <div class="project-body">
+                        <p>
+                            <strong>Multi-tenant platform</strong> for clinics with patient/care management and assistive AI.
+                        </p>
+                        <div class="project-features">
+                            <h4>Technical Highlights:</h4>
+                            <ul>
+                                <li>React/Vite → Laravel API → FastAPI</li>
+                                <li>Assistive clinical AI LLM</li>
+                                <li>Timeline with traceability</li>
+                                <li>Multi-tenant architecture</li>
+                                <li>Detailed history</li>
+                                <li>Clinics and hospitals</li>
+                            </ul>
+                        </div>
+                        <div class="project-screenshots">
+                            <h4>Screenshots</h4>
+                            <div class="screenshots-grid">
+                                <div class="screenshot-item">
+                                    <img src="images/med-copilot-1.png" alt="Med Copilot - Screenshot 1">
+                                </div>
+                                <div class="screenshot-item">
+                                    <img src="images/med-copilot-1.png" alt="Med Copilot - Screenshot 2">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <strong>My Role:</strong>
+                        <p>Architecture + Full Stack + Service integration</p>
+                    </div>
+                </div>
+
+                <!-- Project 6: EDUCARE -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>EDUCARE</h3>
+                        <div class="project-meta">
+                            <span>🎓 School Management</span>
+                        </div>
+                        <span class="project-badge">In Production</span>
+                    </div>
+                    <div class="project-body">
+                        <p>
+                            <strong>Complete school management platform</strong>, unifying registrations, administrative routines and access/attendance control.
+                        </p>
+                        <div class="project-features">
+                            <h4>Features:</h4>
+                            <ul>
+                                <li>Student and guardian management</li>
+                                <li>Time/attendance tracking</li>
+                                <li>QRCode entry</li>
+                                <li>School routines</li>
+                                <li>Operational reports</li>
+                            </ul>
+                        </div>
+                        <div class="project-screenshots">
+                            <h4>Screenshots</h4>
+                            <div class="screenshots-grid">
+                                <div class="screenshot-item">
+                                    <img src="images/educare-1.png" alt="Educare - Screenshot 1">
+                                </div>
+                                <div class="screenshot-item">
+                                  <img src="images/educare-2.png" alt="Educare - Screenshot 2">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-footer">
+                        <strong>My Role:</strong>
+                        <p>Full Stack + DevOps/Infra (deploy, domain/SSL, backups)</p>
+                        <a href="https://educarecomamor.com.br" target="_blank" class="project-link">View project →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Contact</div>
+                <h2 class="section-title">Let's Talk?</h2>
+                <p class="section-subtitle">Available for new projects and opportunities</p>
+            </div>
+
+            <div class="contact-quick" style="justify-content: center; margin-top: 40px;">
+                <a href="mailto:adaeltonmgoulart@gmail.com" class="contact-item">
+                    <span>✉️</span>
+                    <span>adaeltonmgoulart@gmail.com</span>
+                </a>
+                <a href="https://wa.me/447783711266" class="contact-item" target="_blank" rel="noopener noreferrer">
+                    <svg class="whatsapp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    <span>07783711266</span>
+                </a>
+                <a href="#contato" class="contact-item">
+                    <svg class="location-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    <span>London - UK</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p><strong>Adaelton M. Goulart</strong> — Full Stack Developer</p>
+            <p>PHP/Laravel • React/Next.js • MySQL • DevOps/Infra</p>
+            <p style="margin-top: 20px; color: var(--text-muted);">
+                <svg class="location-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> London - UK • 
+                <a href="https://wa.me/447783711266" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px;"><svg class="whatsapp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>07783711266</a> • 
+                ✉️ <a href="mailto:adaeltonmgoulart@gmail.com">adaeltonmgoulart@gmail.com</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('nav a[href^="#"], .contact-item[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card, .tech-card, .stat-card').forEach(card => {
+            card.classList.add('fade-in');
+            observer.observe(card);
+        });
+
+        // Lightbox functionality
+        const lightbox = document.createElement('div');
+        lightbox.className = 'lightbox';
+        lightbox.innerHTML = `
+            <div class="lightbox-content">
+                <span class="lightbox-close">&times;</span>
+                <div class="lightbox-nav lightbox-prev">&#8249;</div>
+                <img src="" alt="">
+                <div class="lightbox-nav lightbox-next">&#8250;</div>
+            </div>
+        `;
+        document.body.appendChild(lightbox);
+
+        const lightboxImg = lightbox.querySelector('img');
+        const lightboxClose = lightbox.querySelector('.lightbox-close');
+        const lightboxPrev = lightbox.querySelector('.lightbox-prev');
+        const lightboxNext = lightbox.querySelector('.lightbox-next');
+
+        let currentImages = [];
+        let currentIndex = 0;
+
+        // Open lightbox
+        document.querySelectorAll('.screenshot-item').forEach((item, index) => {
+            const img = item.querySelector('img');
+            // Only make clickable if there's a valid image
+            if (img && img.src && !img.src.includes('placeholder') && img.src.includes('images/')) {
+                item.classList.add('clickable');
+            }
+
+            item.addEventListener('click', function(e) {
+                const img = this.querySelector('img');
+                if (!img || !img.src || img.src.includes('placeholder') || !img.src.includes('images/')) return;
+
+                // Get all images from the same project
+                const projectGroup = this.closest('.project-screenshots');
+                const allItems = projectGroup.querySelectorAll('.screenshot-item');
+                currentImages = Array.from(allItems)
+                    .map(item => {
+                        const img = item.querySelector('img');
+                        return img && img.src && !img.src.includes('placeholder') ? img.src : null;
+                    })
+                    .filter(src => src !== null);
+
+                if (currentImages.length === 0) return;
+
+                currentIndex = currentImages.findIndex(src => src === img.src);
+                if (currentIndex === -1) currentIndex = 0;
+
+                lightboxImg.src = currentImages[currentIndex];
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Close lightbox
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        // Navigation
+        function showImage(index) {
+            if (currentImages.length === 0) return;
+            if (index < 0) index = currentImages.length - 1;
+            if (index >= currentImages.length) index = 0;
+            currentIndex = index;
+            lightboxImg.src = currentImages[currentIndex];
+        }
+
+        lightboxPrev.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showImage(currentIndex - 1);
+        });
+
+        lightboxNext.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showImage(currentIndex + 1);
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (!lightbox.classList.contains('active')) return;
+
+            if (e.key === 'Escape') {
+                closeLightbox();
+            } else if (e.key === 'ArrowLeft') {
+                showImage(currentIndex - 1);
+            } else if (e.key === 'ArrowRight') {
+                showImage(currentIndex + 1);
+            }
+        });
+    </script>
+</body>
+</html>
