@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaelton M. Goulart | Full Stack Developer Portfolio</title>
+    <meta name="description" content="Portfolio of Adaelton M. Goulart, Full Stack Developer with production systems across web, mobile, wearables, databases and DevOps.">
+    <style>
+        :root {
+            --ink: #121416;
+            --ink-soft: #2f3437;
+            --paper: #f4f2ec;
+            --surface: #ffffff;
+            --surface-2: #ebe9e1;
+            --line: #d7d2c7;
+            --blue: #2457ff;
+            --green: #078f63;
+            --amber: #d97800;
+            --red: #db3d3d;
+            --cyan: #087c8f;
+            --text: #17191b;
+            --muted: #626967;
+            --shadow: 0 18px 50px rgba(18, 20, 22, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            background: var(--paper);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.5;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .site-shell {
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(244, 242, 236, 0.92);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(18px);
+        }
+
+        .nav-inner {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            letter-spacing: 0;
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: var(--ink);
+            border: 2px solid var(--green);
+            font-size: 0.78rem;
+            border-radius: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            padding: 9px 12px;
+            text-decoration: none;
+            color: var(--ink-soft);
+            font-size: 0.92rem;
+            font-weight: 700;
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover {
+            background: var(--surface-2);
+            color: var(--ink);
+        }
+
+        .hero {
+            position: relative;
+            min-height: 82svh;
+            display: grid;
+            align-items: center;
+            padding: 88px 0 70px;
+            background: var(--ink);
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                linear-gradient(90deg, rgba(18, 20, 22, 0.96) 0%, rgba(18, 20, 22, 0.82) 40%, rgba(18, 20, 22, 0.36) 100%),
+                linear-gradient(180deg, rgba(18, 20, 22, 0.18), rgba(18, 20, 22, 0.88));
+        }
+
+        .hero-media {
+            position: absolute;
+            inset: -30px -40px -30px 42%;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(130px, 1fr));
+            grid-auto-rows: 170px;
+            gap: 12px;
+            transform: rotate(-2deg);
+            opacity: 0.72;
+        }
+
+        .hero-media figure {
+            margin: 0;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: #060708;
+            border-radius: 8px;
+        }
+
+        .hero-media figure:nth-child(2),
+        .hero-media figure:nth-child(5) {
+            grid-row: span 2;
+        }
+
+        .hero-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(1.06) contrast(1.04);
+        }
+
+        .hero-media .contain img {
+            object-fit: contain;
+            padding: 10px;
+            background: #090b0c;
+        }
+
+        .hero-inner,
+        .section-inner {
+            position: relative;
+            z-index: 2;
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        .hero-copy {
+            max-width: 760px;
+        }
+
+        .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+            color: #dce7df;
+            font-size: 0.84rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .kicker::before {
+            content: "";
+            width: 42px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--green), var(--amber), var(--blue));
+        }
+
+        .hero h1 {
+            margin: 0;
+            max-width: 740px;
+            font-size: clamp(3rem, 7vw, 6.8rem);
+            line-height: 0.95;
+            letter-spacing: 0;
+        }
+
+        .hero-lede {
+            max-width: 620px;
+            margin: 28px 0 0;
+            color: #d9ded8;
+            font-size: clamp(1.05rem, 2vw, 1.35rem);
+        }
+
+        .hero-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 28px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .hero-stack li,
+        .tag {
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #f6f8f7;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 7px 10px;
+            border-radius: 4px;
+            font-size: 0.84rem;
+            font-weight: 800;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 34px;
+        }
+
+        .button {
+            display: inline-flex;
+            min-height: 46px;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 18px;
+            border: 2px solid transparent;
+            color: white;
+            background: var(--blue);
+            text-decoration: none;
+            font-weight: 850;
+            border-radius: 4px;
+        }
+
+        .button.secondary {
+            background: transparent;
+            border-color: rgba(255, 255, 255, 0.32);
+        }
+
+        .proof-strip {
+            background: var(--surface);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .proof-grid {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--line);
+            border-left: 1px solid var(--line);
+            border-right: 1px solid var(--line);
+        }
+
+        .proof-item {
+            background: var(--surface);
+            padding: 22px;
+        }
+
+        .proof-item strong {
+            display: block;
+            color: var(--ink);
+            font-size: clamp(1.7rem, 3vw, 2.45rem);
+            line-height: 1;
+        }
+
+        .proof-item span {
+            display: block;
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        section {
+            padding: 84px 0;
+        }
+
+        .section-head {
+            display: grid;
+            grid-template-columns: minmax(0, 0.85fr) minmax(260px, 0.55fr);
+            gap: 48px;
+            align-items: end;
+            margin-bottom: 34px;
+        }
+
+        .eyebrow {
+            color: var(--green);
+            font-size: 0.8rem;
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .section-head h2 {
+            margin: 8px 0 0;
+            max-width: 760px;
+            color: var(--ink);
+            font-size: clamp(2rem, 4vw, 4.2rem);
+            line-height: 1;
+            letter-spacing: 0;
+        }
+
+        .section-head p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 1rem;
+            font-weight: 650;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(320px, 0.72fr);
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .statement {
+            padding: 34px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .statement p {
+            margin: 0;
+            color: var(--ink-soft);
+            font-size: clamp(1.25rem, 2.5vw, 2rem);
+            line-height: 1.25;
+            font-weight: 780;
+        }
+
+        .code-panel {
+            min-height: 100%;
+            padding: 24px;
+            background: #111315;
+            color: #f7f5ef;
+            border: 1px solid #252a2d;
+            border-radius: 8px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+            font-size: 0.92rem;
+            overflow: hidden;
+        }
+
+        .code-panel .comment {
+            color: #8aa196;
+        }
+
+        .code-panel .key {
+            color: #83c5ff;
+        }
+
+        .code-panel .value {
+            color: #ffd08a;
+        }
+
+        .stack-board {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            border: 1px solid var(--line);
+            background: var(--line);
+            gap: 1px;
+        }
+
+        .stack-column {
+            min-height: 100%;
+            padding: 24px;
+            background: var(--surface);
+        }
+
+        .stack-column:nth-child(2) {
+            border-top: 5px solid var(--blue);
+        }
+
+        .stack-column:nth-child(3) {
+            border-top: 5px solid var(--amber);
+        }
+
+        .stack-column:nth-child(4) {
+            border-top: 5px solid var(--red);
+        }
+
+        .stack-column:nth-child(1),
+        .stack-column:nth-child(5) {
+            border-top: 5px solid var(--green);
+        }
+
+        .stack-column:nth-child(6) {
+            border-top: 5px solid var(--cyan);
+        }
+
+        .stack-column h3 {
+            margin: 0 0 18px;
+            color: var(--ink);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .stack-column ul,
+        .project-card ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .stack-column li,
+        .project-card li {
+            position: relative;
+            padding-left: 18px;
+            color: var(--ink-soft);
+            font-weight: 650;
+        }
+
+        .stack-column li + li,
+        .project-card li + li {
+            margin-top: 9px;
+        }
+
+        .stack-column li::before,
+        .project-card li::before {
+            content: "";
+            position: absolute;
+            top: 0.72em;
+            left: 0;
+            width: 7px;
+            height: 7px;
+            background: var(--green);
+        }
+
+        .projects {
+            background: #f9f8f4;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(18, 20, 22, 0.08);
+        }
+
+        .project-card.featured {
+            grid-column: span 2;
+        }
+
+        .project-header {
+            padding: 22px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .project-title-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .project-card h3 {
+            margin: 0;
+            color: var(--ink);
+            font-size: clamp(1.35rem, 2vw, 2rem);
+            line-height: 1.05;
+        }
+
+        .badge {
+            flex: 0 0 auto;
+            padding: 6px 8px;
+            color: var(--green);
+            border: 1px solid rgba(7, 143, 99, 0.35);
+            background: rgba(7, 143, 99, 0.07);
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 16px;
+        }
+
+        .project-tags .tag {
+            border-color: var(--line);
+            color: var(--ink-soft);
+            background: var(--surface-2);
+            font-size: 0.76rem;
+        }
+
+        .project-body {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            padding: 22px;
+        }
+
+        .project-body p {
+            margin: 0 0 18px;
+            color: var(--ink-soft);
+            font-weight: 650;
+        }
+
+        .project-body h4 {
+            margin: 0 0 10px;
+            color: var(--ink);
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .project-media {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 20px;
+        }
+
+        .project-media.phone-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .project-media.watch-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .shot {
+            position: relative;
+            min-height: 118px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background: #101214;
+            border-radius: 6px;
+            cursor: zoom-in;
+        }
+
+        .shot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            aspect-ratio: 16 / 10;
+        }
+
+        .phone-grid .shot img {
+            object-fit: contain;
+            aspect-ratio: 9 / 16;
+            padding: 4px;
+            background: #101214;
+        }
+
+        .watch-grid .shot img {
+            object-fit: contain;
+            aspect-ratio: 2 / 3;
+            padding: 8px;
+            background: #101214;
+        }
+
+        .contact {
+            background: var(--ink);
+            color: white;
+        }
+
+        .contact .section-head h2,
+        .contact .section-head p {
+            color: white;
+        }
+
+        .contact-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .contact-link {
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.06);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .contact-link span {
+            display: block;
+            color: #aeb9b3;
+            font-size: 0.78rem;
+            font-weight: 850;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .contact-link strong {
+            display: block;
+            margin-top: 6px;
+            font-size: 1rem;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            padding: 26px 0;
+            background: #090a0b;
+            color: #aeb9b3;
+        }
+
+        .footer-inner {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        dialog {
+            width: min(1040px, calc(100% - 28px));
+            max-height: 92svh;
+            padding: 0;
+            border: 0;
+            background: transparent;
+        }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, 0.86);
+        }
+
+        .lightbox-inner {
+            position: relative;
+            display: grid;
+            place-items: center;
+        }
+
+        .lightbox-inner img {
+            max-height: 88svh;
+            width: auto;
+            border: 2px solid rgba(255, 255, 255, 0.18);
+            border-radius: 8px;
+            background: #101214;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 42px;
+            height: 42px;
+            border: 0;
+            color: white;
+            background: rgba(0, 0, 0, 0.72);
+            font-size: 1.5rem;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 980px) {
+            .hero {
+                min-height: auto;
+                padding-top: 76px;
+            }
+
+            .hero-media {
+                inset: auto -20px -70px 20%;
+                height: 54%;
+                opacity: 0.34;
+            }
+
+            .proof-grid,
+            .section-head,
+            .about-grid,
+            .stack-board,
+            .project-grid,
+            .contact-list {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card.featured {
+                grid-column: auto;
+            }
+
+            .stack-board {
+                display: grid;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-inner {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 14px 0;
+            }
+
+            .nav-links {
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .nav-links a {
+                padding: 8px 4px;
+                text-align: center;
+                font-size: 0.78rem;
+            }
+
+            .hero {
+                padding: 34px 0 34px;
+            }
+
+            .hero h1 {
+                font-size: clamp(2.4rem, 13vw, 3.25rem);
+            }
+
+            .hero-lede {
+                margin-top: 20px;
+                font-size: 1rem;
+            }
+
+            .hero-stack li {
+                font-size: 0.76rem;
+            }
+
+            .hero-stack li:nth-child(n+10) {
+                display: none;
+            }
+
+            .hero-actions {
+                margin-top: 22px;
+            }
+
+            .proof-item,
+            .statement,
+            .stack-column,
+            .project-header,
+            .project-body,
+            .contact-link {
+                padding: 18px;
+            }
+
+            section {
+                padding: 58px 0;
+            }
+
+            .project-media.phone-grid {
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="site-shell">
+        <header class="nav">
+            <div class="nav-inner">
+                <a class="brand" href="#home" aria-label="Adaelton M. Goulart home">
+                    <span class="brand-mark">AMG</span>
+                    <span>Adaelton M. Goulart</span>
+                </a>
+                <nav class="nav-links" aria-label="Primary navigation">
+                    <a href="#about">About</a>
+                    <a href="#stack">Stack</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero" id="home">
+                <div class="hero-media" aria-hidden="true">
+                    <figure><img src="images/Screenshot%202026-02-13%20at%2008.01.50.png" alt=""></figure>
+                    <figure class="contain"><img src="images/maindraw.jpeg" alt=""></figure>
+                    <figure><img src="images/somar-1.png" alt=""></figure>
+                    <figure><img src="images/rrb-1.png" alt=""></figure>
+                    <figure class="contain"><img src="images/Untitled.png" alt=""></figure>
+                    <figure><img src="images/Screenshot%202026-02-13%20at%2008.04.12.png" alt=""></figure>
+                    <figure><img src="images/med-copilot-1.png" alt=""></figure>
+                    <figure><img src="images/educare-1.png" alt=""></figure>
+                </div>
+                <div class="hero-inner">
+                    <div class="hero-copy">
+                        <div class="kicker">Full Stack Developer</div>
+                        <h1>Production systems with product judgment.</h1>
+                        <p class="hero-lede">
+                            I build web, mobile and wearable software end to end: architecture, APIs,
+                            frontends, databases, deployments, support and continuous evolution.
+                        </p>
+                        <ul class="hero-stack" aria-label="Core stack">
+                            <li>PHP</li>
+                            <li>Python</li>
+                            <li>Laravel</li>
+                            <li>Express.js</li>
+                            <li>HTML</li>
+                            <li>JavaScript</li>
+                            <li>TypeScript</li>
+                            <li>React</li>
+                            <li>Next.js</li>
+                            <li>React Native</li>
+                            <li>Monkey C</li>
+                            <li>PostgreSQL</li>
+                            <li>Prisma ORM</li>
+                        </ul>
+                        <div class="hero-actions">
+                            <a class="button" href="#projects">View Work</a>
+                            <a class="button secondary" href="mailto:adaeltonmgoulart@gmail.com">Email Me</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="proof-strip" aria-label="Portfolio highlights">
+                <div class="proof-grid">
+                    <div class="proof-item">
+                        <strong>11+</strong>
+                        <span>Systems in production</span>
+                    </div>
+                    <div class="proof-item">
+                        <strong>100%</strong>
+                        <span>Delivered on time</span>
+                    </div>
+                    <div class="proof-item">
+                        <strong>24/7</strong>
+                        <span>Support mindset</span>
+                    </div>
+                    <div class="proof-item">
+                        <strong>UK</strong>
+                        <span>Based in London</span>
+                    </div>
+                </div>
+            </div>
+
+            <section id="about">
+                <div class="section-inner">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">About</span>
+                            <h2>Useful software, operated in the real world.</h2>
+                        </div>
+                        <p>
+                            My work spans clinics, schools, workshop operations, analytics platforms,
+                            mobile apps and wearable scoring tools.
+                        </p>
+                    </div>
+
+                    <div class="about-grid">
+                        <div class="statement">
+                            <p>
+                                I focus on reliability, security, performance and UX, then stay close
+                                to the system after launch so the product keeps improving under real use.
+                            </p>
+                        </div>
+                        <div class="code-panel" aria-label="Developer profile">
+                            <span class="comment">// profile</span><br>
+                            <span class="key">const</span> developer = {<br>
+                            &nbsp;&nbsp;name: <span class="value">"Adaelton M. Goulart"</span>,<br>
+                            &nbsp;&nbsp;role: <span class="value">"Full Stack Developer"</span>,<br>
+                            &nbsp;&nbsp;focus: [<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="value">"Backend Development"</span>,<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="value">"Frontend Development"</span>,<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="value">"DevOps &amp; Infrastructure"</span>,<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="value">"Database Architecture"</span><br>
+                            &nbsp;&nbsp;]<br>
+                            };
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="stack">
+                <div class="section-inner">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">Stack</span>
+                            <h2>Tools chosen for shipping and maintaining.</h2>
+                        </div>
+                        <p>
+                            A practical stack across product interfaces, APIs, relational data,
+                            operations and quality.
+                        </p>
+                    </div>
+
+                    <div class="stack-board">
+                        <div class="stack-column">
+                            <h3>Back-end</h3>
+                            <ul>
+                                <li>PHP</li>
+                                <li>Laravel</li>
+                                <li>Python</li>
+                                <li>Express.js</li>
+                                <li>RESTful APIs</li>
+                                <li>Authentication and authorization</li>
+                                <li>Domain-driven structure</li>
+                            </ul>
+                        </div>
+                        <div class="stack-column">
+                            <h3>Front-end</h3>
+                            <ul>
+                                <li>HTML</li>
+                                <li>JavaScript</li>
+                                <li>TypeScript</li>
+                                <li>React</li>
+                                <li>Next.js</li>
+                                <li>React Native</li>
+                                <li>Reusable components</li>
+                            </ul>
+                        </div>
+                        <div class="stack-column">
+                            <h3>Database</h3>
+                            <ul>
+                                <li>MySQL</li>
+                                <li>PostgreSQL</li>
+                                <li>Prisma ORM</li>
+                                <li>Relational modeling</li>
+                                <li>Query optimization</li>
+                                <li>Data integrity</li>
+                                <li>Reporting queries</li>
+                            </ul>
+                        </div>
+                        <div class="stack-column">
+                            <h3>Mobile &amp; Wearables</h3>
+                            <ul>
+                                <li>React Native</li>
+                                <li>Monkey C</li>
+                                <li>Garmin watch apps</li>
+                                <li>Mobile app workflows</li>
+                                <li>Device-focused UX</li>
+                                <li>API integration</li>
+                            </ul>
+                        </div>
+                        <div class="stack-column">
+                            <h3>DevOps</h3>
+                            <ul>
+                                <li>Deploys and releases</li>
+                                <li>Prod and staging environments</li>
+                                <li>Server configuration</li>
+                                <li>Domain and SSL</li>
+                                <li>Backups and support</li>
+                            </ul>
+                        </div>
+                        <div class="stack-column">
+                            <h3>Engineering</h3>
+                            <ul>
+                                <li>Software architecture</li>
+                                <li>Domain modeling</li>
+                                <li>Safe refactoring</li>
+                                <li>PHPUnit testing</li>
+                                <li>Documentation</li>
+                                <li>Maintainability</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="projects" id="projects">
+                <div class="section-inner">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">Portfolio</span>
+                            <h2>Selected production work.</h2>
+                        </div>
+                        <p>
+                            Systems used daily by companies, clinics and operators, plus mobile and
+                            wearable tennis products.
+                        </p>
+                    </div>
+
+                    <div class="project-grid">
+                        <article class="project-card featured">
+                            <div class="project-header">
+                                <div class="project-title-row">
+                                    <h3>MainDraw Tennis App</h3>
+                                    <span class="badge">Mobile App</span>
+                                </div>
+                                <div class="project-tags">
+                                    <span class="tag">React Native</span>
+                                    <span class="tag">Express.js</span>
+                                    <span class="tag">PostgreSQL</span>
+                                </div>
+                            </div>
+                            <div class="project-body">
+                                <p>
+                                    Tennis mobile app built with a React Native frontend, Express.js
+                                    backend and PostgreSQL database.
+                                </p>
+                                <h4>Stack</h4>
+                                <ul>
+                                    <li>Frontend: React Native</li>
+                                    <li>Backend: Express.js</li>
+                                    <li>Database: PostgreSQL</li>
+                                </ul>
+                                <div class="project-media phone-grid">
+                                    <button class="shot" type="button"><img src="images/maindraw.jpeg" alt="MainDraw Tennis App screenshot 1"></button>
+                                    <button class="shot" type="button"><img src="images/maindraw1.jpeg" alt="MainDraw Tennis App screenshot 2"></button>
+                                    <button class="shot" type="button"><img src="images/maindraw2.jpeg" alt="MainDraw Tennis App screenshot 3"></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="project-header">
+                                <div class="project-title-row">
+                                    <h3>Tennis Scoring Tracker</h3>
+                                    <span class="badge">Wearable</span>
+                                </div>
+                                <div class="project-tags">
+                                    <span class="tag">Monkey C</span>
+                                    <span class="tag">Garmin</span>
+                                </div>
+                            </div>
+                            <div class="project-body">
+                                <p>
+                                    Garmin watch scoring app for tracking tennis points, games and match
+                                    flow directly from the wrist.
+                                </p>
+                                <h4>Stack</h4>
+                                <ul>
+                                    <li>Monkey C for Garmin watches</li>
+                                    <li>Wearable-first match scoring workflow</li>
+                                </ul>
+                                <div class="project-media watch-grid">
+                                    <button class="shot" type="button"><img src="images/Untitled.png" alt="Tennis Scoring Tracker Garmin watch screenshot 1"></button>
+                                    <button class="shot" type="button"><img src="images/Untitled1.png" alt="Tennis Scoring Tracker Garmin watch screenshot 2"></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="project-header">
+                                <div class="project-title-row">
+                                    <h3>Occupancy Tracker</h3>
+                                    <span class="badge">Production</span>
+                                </div>
+                                <div class="project-tags">
+                                    <span class="tag">React</span>
+                                    <span class="tag">TypeScript</span>
+                                    <span class="tag">Laravel</span>
+                                </div>
+                            </div>
+                            <div class="project-body">
+                                <p>
+                                    Real-time occupancy and space analytics with floor plans, heatmaps,
+                                    historical data and reporting for workspace utilisation.
+                                </p>
+                                <h4>Features</h4>
+                                <ul>
+                                    <li>Interactive floor plans</li>
+                                    <li>Live occupancy views and heatmaps</li>
+                                    <li>Historical data and trends</li>
+                                    <li>Reports and data export</li>
+                                </ul>
+                                <div class="project-media">
+                                    <button class="shot" type="button"><img src="images/Screenshot%202026-02-13%20at%2008.01.50.png" alt="Occupancy Tracker building occupancy dashboard"></button>
+                                    <button class="shot" type="button"><img src="images/image1.png" alt="Occupancy Tracker department capacity view"></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="project-header">
+                                <div class="project-title-row">
+                                    <h3>KPI Reporting</h3>
+                                    <span class="badge">Production</span>
+                                </div>
+                                <div class="project-tags">
+                                    <span class="tag">Scorecards</span>
+                                    <span class="tag">Dashboards</span>
+                                </div>
+                            </div>
+                            <div class="project-body">
+                                <p>
+                                    KPI scorecards and reporting platform with client scoring, monthly
+                                    views, trend charts and role-based dashboards.
+                                </p>
+                                <h4>Features</h4>
+                                <ul>
+                                    <li>KPI scorecards and categories</li>
+                                    <li>Client scoring and entry</li>
+                                    <li>Monthly views and trend charts</li>
+                                    <li>Role-based access and permissions</li>
+                                </ul>
+                                <div class="project-media">
+                                    <button class="shot" type="button"><img src="images/Screenshot%202026-02-13%20at%2008.04.12.png" alt="KPI Reporting dashboard overview"></button>
+                                    <button class="shot" type="button"><img src="images/Screenshot%202026-02-13%20at%2008.05.12.png" alt="KPI Reporting scorecard"></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="project-header">
+                                <div class="project-title-row">
+                                    <h3>Marketing Campaign Manager</h3>
+                                    <span class="badge">Production</span>
+                                </div>
+                                <div class="project-tags">
+                                    <span class="tag">Events</span>
+                                    <span class="tag">Campaigns</span>
+                                </div>
+                            </div>
+                            <div class="project-body">
+                                <p>
+                                    Campaign and event management for creating events, managing campaigns,
+                                    dashboards and event details in one place.
+                                </p>
+                                <h4>Features</h4>
+                                <ul>
+                                    <li>Event creation and listing</li>
+                                    <li>Campaign management</li>
+                                    <li>Event detail views</li>
+                                    <li>Dashboard and reporting</li>
+                                </ul>
+                                <div class="project-media">
+                                    <button class="shot" type="button"><img src="images/Screenshot%202026-02-13%20at%2008.06.19.png" alt="Marketing Campaign Manager events dashboard"></button>
+                                    <button class="shot" type="button"><img src="images/Screenshot%202026-02-13%20at%2008.06.33.png" alt="Marketing Campaign Manager campaign detail view"></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="project-header">
+                                <div class="project-title-row">
+                                    <h3>SOMAR</h3>
+                                    <span class="badge">Production</span>
+                                </div>
+                                <div class="project-tags">
+                                    <span class="tag">Autism Clinic</span>
+                                    <span class="tag">Recife/PE</span>
+                                </div>
+                            </div>
+                            <div class="project-body">
+                                <p>
+                                    Complete clinical and operational system for an autism clinic with
+                                    patient follow-up and administrative and financial routines.
+                                </p>
+                                <h4>Features</h4>
+                                <ul>
+                                    <li>Patient and guardian registration</li>
+                                    <li>Evolution, sessions and notes</li>
+                                    <li>Schedule by professional, room and unit</li>
+                                    <li>Finance, reports and indicators</li>
+                                </ul>
+                                <div class="project-media">
+                                    <button class="shot" type="button"><img src="images/somar-1.png" alt="SOMAR screenshot 1"></button>
+                                    <button class="shot" type="button"><img src="images/somar-2.png" alt="SOMAR screenshot 2"></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="project-header">
+                                <div class="project-title-row">
+                                    <h3>AMA</h3>
+                                    <span class="badge">Production</span>
+                                </div>
+                                <div class="project-tags">
+                                    <span class="tag">Autism Clinic</span>
+                                    <span class="tag">Recife/PE</span>
+                                </div>
+                            </div>
+                            <div class="project-body">
+                                <p>
+                                    Clinical and operational system for autism clinic operations, focused
+                                    on professional care and patient follow-up.
+                                </p>
+                                <h4>Features</h4>
+                                <ul>
+                                    <li>Patient and guardian registration</li>
+                                    <li>Schedule by professional</li>
+                                    <li>Patient record and evolution</li>
+                                    <li>PETI education program and learning criteria</li>
+                                </ul>
+                                <div class="project-media">
+                                    <button class="shot" type="button"><img src="images/ama-1.png" alt="AMA screenshot 1"></button>
+                                    <button class="shot" type="button"><img src="images/ama-2.png" alt="AMA screenshot 2"></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="project-header">
+                                <div class="project-title-row">
+                                    <h3>RRB Alinhamento</h3>
+                                    <span class="badge">Production</span>
+                                </div>
+                                <div class="project-tags">
+                                    <span class="tag">Workshop</span>
+                                    <span class="tag">Finance</span>
+                                </div>
+                            </div>
+                            <div class="project-body">
+                                <p>
+                                    Complete workshop system centralizing operations, service and
+                                    administrative routines.
+                                </p>
+                                <h4>Features</h4>
+                                <ul>
+                                    <li>Client and vehicle registration</li>
+                                    <li>Complete service orders</li>
+                                    <li>Payables and receivables</li>
+                                    <li>Invoices, tax documents and reports</li>
+                                </ul>
+                                <div class="project-media">
+                                    <button class="shot" type="button"><img src="images/rrb-1.png" alt="RRB Alinhamento screenshot 1"></button>
+                                    <button class="shot" type="button"><img src="images/rrb-2.png" alt="RRB Alinhamento screenshot 2"></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="project-header">
+                                <div class="project-title-row">
+                                    <h3>Clinica Infantil Aracatuba</h3>
+                                    <span class="badge">Production</span>
+                                </div>
+                                <div class="project-tags">
+                                    <span class="tag">Healthcare</span>
+                                    <span class="tag">Management</span>
+                                </div>
+                            </div>
+                            <div class="project-body">
+                                <p>
+                                    Internal system for patient organization, care records and
+                                    administrative management.
+                                </p>
+                                <h4>Features</h4>
+                                <ul>
+                                    <li>Patient registration</li>
+                                    <li>Care history</li>
+                                    <li>User management and scheduling</li>
+                                    <li>Laboratory and insurance plans</li>
+                                </ul>
+                                <div class="project-media">
+                                    <button class="shot" type="button"><img src="images/clinica-1.png" alt="Clinica Infantil screenshot 1"></button>
+                                    <button class="shot" type="button"><img src="images/clinica-2.png" alt="Clinica Infantil screenshot 2"></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="project-header">
+                                <div class="project-title-row">
+                                    <h3>Med Copilot</h3>
+                                    <span class="badge">Development</span>
+                                </div>
+                                <div class="project-tags">
+                                    <span class="tag">SaaS</span>
+                                    <span class="tag">AI</span>
+                                </div>
+                            </div>
+                            <div class="project-body">
+                                <p>
+                                    Multi-tenant platform for clinics with patient and care management
+                                    plus assistive AI.
+                                </p>
+                                <h4>Highlights</h4>
+                                <ul>
+                                    <li>React/Vite to Laravel API to FastAPI</li>
+                                    <li>Assistive clinical AI LLM</li>
+                                    <li>Timeline with traceability</li>
+                                    <li>Multi-tenant architecture</li>
+                                </ul>
+                                <div class="project-media">
+                                    <button class="shot" type="button"><img src="images/med-copilot-1.png" alt="Med Copilot screenshot 1"></button>
+                                    <button class="shot" type="button"><img src="images/med-copilot-2.png" alt="Med Copilot screenshot 2"></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="project-header">
+                                <div class="project-title-row">
+                                    <h3>EDUCARE</h3>
+                                    <span class="badge">Production</span>
+                                </div>
+                                <div class="project-tags">
+                                    <span class="tag">School</span>
+                                    <span class="tag">Operations</span>
+                                </div>
+                            </div>
+                            <div class="project-body">
+                                <p>
+                                    Complete school management platform unifying registrations,
+                                    administrative routines and attendance control.
+                                </p>
+                                <h4>Features</h4>
+                                <ul>
+                                    <li>Student and guardian management</li>
+                                    <li>Time and attendance tracking</li>
+                                    <li>QRCode entry</li>
+                                    <li>School routines and operational reports</li>
+                                </ul>
+                                <div class="project-media">
+                                    <button class="shot" type="button"><img src="images/educare-1.png" alt="EDUCARE screenshot 1"></button>
+                                    <button class="shot" type="button"><img src="images/educare-2.png" alt="EDUCARE screenshot 2"></button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="contact" id="contact">
+                <div class="section-inner">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">Contact</span>
+                            <h2>Available for serious product and engineering work.</h2>
+                        </div>
+                        <p>
+                            Based in London, working across full stack delivery, architecture,
+                            integrations, DevOps and ongoing product support.
+                        </p>
+                    </div>
+                    <div class="contact-list">
+                        <a class="contact-link" href="mailto:adaeltonmgoulart@gmail.com">
+                            <span>Email</span>
+                            <strong>adaeltonmgoulart@gmail.com</strong>
+                        </a>
+                        <a class="contact-link" href="https://wa.me/447783711266" target="_blank" rel="noopener noreferrer">
+                            <span>WhatsApp</span>
+                            <strong>07783711266</strong>
+                        </a>
+                        <a class="contact-link" href="#home">
+                            <span>Location</span>
+                            <strong>London - UK</strong>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-inner">
+                <span>Adaelton M. Goulart - Full Stack Developer</span>
+                <span>PHP / Python / Laravel / Express.js / React / Next.js / React Native / PostgreSQL / Prisma ORM</span>
+            </div>
+        </footer>
+    </div>
+
+    <dialog id="imageDialog" aria-label="Screenshot preview">
+        <div class="lightbox-inner">
+            <button class="lightbox-close" type="button" aria-label="Close preview">&times;</button>
+            <img src="" alt="">
+        </div>
+    </dialog>
+
+    <script>
+        const imageDialog = document.getElementById("imageDialog");
+        const dialogImage = imageDialog.querySelector("img");
+        const closeButton = imageDialog.querySelector("button");
+
+        document.querySelectorAll(".shot img").forEach((image) => {
+            image.parentElement.addEventListener("click", () => {
+                dialogImage.src = image.currentSrc || image.src;
+                dialogImage.alt = image.alt;
+                imageDialog.showModal();
+            });
+        });
+
+        closeButton.addEventListener("click", () => imageDialog.close());
+
+        imageDialog.addEventListener("click", (event) => {
+            if (event.target === imageDialog) {
+                imageDialog.close();
+            }
+        });
+    </script>
+</body>
+</html>

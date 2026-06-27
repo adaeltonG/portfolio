@@ -1,4 +1,4 @@
-# Portfólio - Márcio Renan
+# Portfólio - Adaelton M. Goulart
 
 ## Como adicionar screenshots dos projetos
 
@@ -66,7 +66,12 @@ public/portifolio/
 │   ├── medcopilot-1.jpg
 │   ├── medcopilot-2.jpg
 │   ├── educare-1.jpg
-│   └── educare-2.jpg
+│   ├── educare-2.jpg
+│   ├── Untitled.png
+│   ├── Untitled1.png
+│   ├── maindraw.jpeg
+│   ├── maindraw1.jpeg
+│   └── maindraw2.jpeg
 └── README.md
 ```
 
